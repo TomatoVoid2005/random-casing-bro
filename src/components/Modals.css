@@ -1,0 +1,230 @@
+.z-modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.z-modal {
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  border: 1.5px solid var(--line-dark);
+  background: var(--stage);
+  color: var(--porcelain);
+  padding: clamp(24px, 3vw, 36px);
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.75);
+}
+
+.z-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.z-modal__eyebrow {
+  margin: 0 0 6px;
+  color: var(--smoke);
+}
+
+.z-modal__title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 660;
+  letter-spacing: -0.028em;
+}
+
+.z-modal__close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-dark);
+  color: var(--mist);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.z-modal__close:hover {
+  color: var(--porcelain);
+  border-color: var(--porcelain);
+}
+
+.z-modal__sub {
+  margin: 0;
+  color: var(--mist);
+  font-size: 0.96rem;
+}
+
+.z-modal__steps {
+  display: flex;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-dark);
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+
+.z-modal__steps .is-active {
+  color: var(--you);
+}
+
+.z-modal__steps .is-done {
+  color: var(--porcelain);
+}
+
+.z-modal__form {
+  display: grid;
+  gap: 16px;
+}
+
+.z-modal__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.z-modal__field {
+  display: grid;
+  gap: 6px;
+}
+
+.z-modal__field label {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mist);
+}
+
+.z-modal__field input,
+.z-modal__field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-dark);
+  background: var(--void);
+  color: var(--porcelain);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.z-modal__field input::placeholder,
+.z-modal__field textarea::placeholder {
+  color: var(--smoke);
+}
+
+.z-modal__field input:focus-visible,
+.z-modal__field textarea:focus-visible {
+  outline: 2px solid var(--you);
+  outline-offset: 1px;
+}
+
+.z-modal__error {
+  margin: 0;
+  color: var(--you);
+  font-size: 0.88rem;
+}
+
+.z-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.z-modal__disclaimer {
+  font-size: 0.76rem;
+  color: var(--smoke);
+  max-width: 34ch;
+}
+
+.z-modal__primary {
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--r-pill);
+  background: var(--you);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-left: auto;
+}
+
+.z-modal__primary:hover {
+  background: var(--you-hover);
+}
+
+.z-modal__secondary {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-dark);
+  color: var(--porcelain);
+  font-size: 0.9rem;
+}
+
+.z-modal__confirm {
+  display: grid;
+  gap: 14px;
+}
+
+.z-modal__confirm h3 {
+  margin: 0;
+  color: var(--you);
+  font-size: 1.15rem;
+}
+
+.z-modal__confirm p {
+  margin: 0;
+  color: var(--mist);
+}
+
+.z-modal__summary {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--void);
+  border: 1px solid var(--line-dark);
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+
+.z-modal__confirm ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  color: var(--porcelain);
+  font-size: 0.92rem;
+}
+
+.z-modal__legalBody {
+  display: grid;
+  gap: 12px;
+  color: var(--mist);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.z-modal__legalBody p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .z-modal__row {
+    grid-template-columns: 1fr;
+  }
+}
